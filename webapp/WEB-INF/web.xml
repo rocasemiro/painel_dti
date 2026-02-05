@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+         http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
+         version="3.1">
+
+  <display-name>PainelAgendamentos</display-name>
+
+  <context-param>
+    <param-name>JDBC_URL</param-name>
+    <param-value>jdbc:mysql://localhost:3306/painel_agendamentos?useSSL=false&amp;serverTimezone=America/Sao_Paulo</param-value>
+  </context-param>
+  <context-param>
+    <param-name>JDBC_USER</param-name>
+    <param-value>painel_user</param-value>
+  </context-param>
+  <context-param>
+    <param-name>JDBC_PASSWORD</param-name>
+    <param-value>painel_pass</param-value>
+  </context-param>
+
+  <servlet>
+    <servlet-name>AppointmentServlet</servlet-name>
+    <servlet-class>br.com.painel.servlet.AppointmentServlet</servlet-class>
+  </servlet>
+
+  <servlet-mapping>
+    <servlet-name>AppointmentServlet</servlet-name>
+    <url-pattern>/appointments</url-pattern>
+  </servlet-mapping>
+
+  <welcome-file-list>
+    <welcome-file>appointments</welcome-file>
+  </welcome-file-list>
+</web-app>
